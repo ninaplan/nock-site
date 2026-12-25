@@ -1,327 +1,125 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>nock — 기록하고 노션에 쌓아가세요</title>
-  <link rel="icon" type="image/png" href="/appicon_s.png">
-  <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-round.css" rel="stylesheet">
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노크 | 노션 템플릿과 기록 앱</title>
+<meta name="description" content="노션 가계부, 사진 일기, 독서 기록, 스터디 플래너와 기록 앱 투두x리포트까지, 노크가 만든 것을 한곳에 모았어요.">
+<link rel="canonical" href="https://www.nock.kr/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nock.kr/">
+<meta property="og:title" content="노크 | 노션 템플릿과 기록 앱">
+<meta property="og:description" content="노션 가계부, 사진 일기, 독서 기록, 스터디 플래너와 기록 앱 투두x리포트까지, 노크가 만든 것을 한곳에 모았어요.">
+<meta property="og:image" content="https://www.nock.kr/home/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/appicon_s.png">
+<link rel="stylesheet" href="/fonts/pretendard/pretendard.css">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+body{font:400 16px/1.55 'Pretendard Variable',Pretendard,-apple-system,sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-x:hidden}p{color:var(--sub)}em,i,u{font-style:normal;text-decoration:none}ol{list-style:none;padding:0}
+.in{max-width:1160px;margin:auto;padding:0 20px}header .in{display:flex;justify-content:space-between;align-items:center;height:62px}header img{width:84px}nav{display:flex;gap:20px;font-weight:600;font-size:16px}nav a{padding:10px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font-weight:700;font-size:17px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr}.it{display:flex;flex-direction:column}.it b,.d,.st span,.q p,h1,h2{text-wrap:balance}
+footer .in{padding-top:26px;padding-bottom:34px}footer a{display:inline-block;padding:8px 0;margin-right:20px}footer p{font-size:15px;margin-top:8px}
+:root{--ink:#1A1A1A;--sub:#5C5C58;--or:#E8613A;--ord:#C2451F}
+header{border-bottom:1px solid var(--ink)}
+h1{font-size:clamp(36px,9.8vw,64px);line-height:1.2;font-weight:800;letter-spacing:-.045em;padding-top:34px}.lead{font-size:17px;margin-top:10px}
+.now{border:1px solid var(--ink);border-radius:12px;margin-top:26px;overflow:hidden}.now .t{padding:20px 20px 22px}.now small.l{font-weight:700;color:var(--ord);font-size:15px}.now h2{margin:2px 0 14px;font-size:26px}
+.btn{background:var(--ink);color:#fff;border-radius:8px;width:100%}
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #fff;
-      --fg: #111;
-      --accent: #FF5C35;
-      --gray: #888;
-      --border: #e8e8e8;
-      --card-bg: #f8f8f8;
-    }
-
-    body {
-      font-family: 'NanumSquareRound', -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ── Header ── */
-    header {
-      padding: 1.4rem 2.5rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-    }
-
-    .logo img {
-      height: 52px;
-      width: auto;
-      display: block;
-      mix-blend-mode: multiply;
-    }
-
-    .header-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--gray);
-      letter-spacing: 0.01em;
-    }
-
-    /* ── Main ── */
-    main {
-      flex: 1;
-      max-width: 860px;
-      margin: 0 auto;
-      width: 100%;
-      padding: 6rem 2.5rem 5rem;
-    }
-
-    /* ── Hero ── */
-    .hero {
-      margin-bottom: 6rem;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin-bottom: 1.4rem;
-    }
-
-    .hero-eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 4.5vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.2;
-      margin-bottom: 1.4rem;
-    }
-
-    @media (max-width: 600px) {
-      .hero h1 { font-size: clamp(2.2rem, 8vw, 3rem); }
-    }
-
-    .hero h1 .highlight {
-      color: var(--accent);
-    }
-
-    .hero-desc {
-      font-size: 1rem;
-      color: #6a6a6a;
-      line-height: 1.75;
-      max-width: 420px;
-    }
-
-    /* ── Section ── */
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .section-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gray);
-    }
-
-    .section-line {
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* ── Apps Grid ── */
-    .apps-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      width: fit-content;
-    }
-
-    .app-card {
-      flex: 0 0 280px;
-      background: #f5f5f5;
-      border-radius: 20px;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-      transition: background 0.15s;
-    }
-
-    .app-card:hover { background: #efefef; }
-
-    .app-icon {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-      border-radius: 12px;
-    }
-
-    .app-info { display: flex; flex-direction: column; gap: 0.35rem; }
-
-    .app-name {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--fg);
-    }
-
-    .app-desc {
-      font-size: 0.82rem;
-      color: var(--gray);
-      line-height: 1.5;
-    }
-
-    .app-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-top: 0.5rem;
-    }
-
-    .badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 0.22rem 0.55rem;
-      border-radius: 5px;
-    }
-
-    .badge--ios {
-      background: #2c2c2c;
-      color: #fff;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .badge--subtle {
-      background: #ebebeb;
-      color: #555;
-    }
-
-    /* ── Footer ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 2.5rem;
-    }
-
-    .footer-biz {
-      display: none;
-    }
-
-    .footer-biz p {
-      font-size: 0.72rem;
-      color: #aaa;
-      line-height: 1.6;
-    }
-
-    .footer-biz strong {
-      color: #888;
-      font-weight: 700;
-    }
-
-    .footer-biz a {
-      color: #aaa;
-      text-decoration: none;
-    }
-
-    .footer-biz a:hover { color: var(--fg); }
-
-    .footer-bottom {
-      max-width: 860px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-    }
-
-    .footer-bottom p {
-      font-size: 0.75rem;
-      color: var(--gray);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .footer-links a {
-      font-size: 0.75rem;
-      color: var(--gray);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-
-    .footer-links a:hover { color: var(--fg); }
-
-    @media (max-width: 600px) {
-      header, main, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
-      main { padding-top: 4rem; padding-bottom: 4rem; }
-      .hero { margin-bottom: 4rem; }
-    }
-  </style>
+h2{font-size:clamp(28px,7.4vw,42px);line-height:1.25;font-weight:800;letter-spacing:-.04em}
+section{padding-top:48px}.chips{display:flex;flex-wrap:wrap;gap:0 18px;margin:12px 0 20px;border-bottom:1px solid #DEDEDA}.chips button{min-height:46px;padding:0;font-weight:600;font-size:17px;color:var(--sub);border-bottom:3px solid transparent;margin-bottom:-1px}.chips .on{color:var(--ink);border-color:var(--or)}
+.grid{gap:30px 14px}.th{aspect-ratio:3/2;border:1px solid #DEDEDA;border-radius:10px;overflow:hidden;display:block;background:#fff}.th img{width:100%;height:100%;object-fit:cover}.th.ap{position:relative;background:#F6F6F3}.th.ap img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:66%}
+.it b{font-size:18px;line-height:1.35;font-weight:700;letter-spacing:-.03em;margin-top:12px}.d{font-size:15px;line-height:1.45;color:var(--sub);margin-top:4px}.pr{margin-top:8px;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.pr i{font-weight:700;font-size:17px}.free{color:var(--ord)}.pr small{font-size:14px;color:var(--sub)}
+#how{margin-top:56px;padding:44px 0 50px;background:#F6F6F3}.st{margin-top:16px}.st li{display:flex;gap:16px;padding:14px 0;border-top:1px solid #D5D5D1;font-weight:600;font-size:17px}.st i{color:var(--ord);font-weight:800;width:14px}.q{margin-top:30px}.q div{padding:16px 0;border-top:1px solid #D5D5D1}.q strong{font-size:17px}.q p{margin-top:3px}
+@media(max-width:859px){.odd .it.last{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:14px}.odd .it.last .th{grid-row:span 3}.odd .it.last b{margin-top:4px}}
+@media(min-width:860px){body{font-size:18px}header .in{height:76px}header img{width:100px}nav{font-size:18px;gap:34px}.in{padding:0 40px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:64px;padding-bottom:20px}.hero h1{padding:0}.lead{font-size:21px;margin-top:18px}.now{margin:0}.now .t{padding:26px 32px 30px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 20px}.now small.l{grid-column:span 2;font-size:17px}.now h2{margin:0;font-size:30px}.btn{width:auto;font-size:18px;min-height:54px}
+section{padding-top:80px}.chips{gap:0 32px;margin:20px 0 32px}.chips button{font-size:20px;min-height:56px}.grid{grid-template-columns:repeat(3,1fr);gap:48px 28px}.it b{font-size:23px;margin-top:18px}.d{font-size:18px}.pr i{font-size:21px}.pr small{font-size:17px}
+#how{margin-top:90px;padding:70px 0 80px}.howg{display:grid;grid-template-columns:1fr 1fr;gap:64px}.q{margin-top:16px}.st li,.q strong{font-size:20px}.st li,.q div{padding:20px 0}footer .in{display:grid;grid-template-columns:auto auto 1fr;gap:0 40px;align-items:start}footer p{text-align:right;font-size:16px}}
+header img{height:auto}.now .cal{display:block;width:100%;height:auto;border-bottom:1px solid var(--ink)}
+.it[hidden]{display:none!important}.it:hover b,nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.btn:hover{background:#3a3a3a}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:4px}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-
-  <header>
-    <a href="/" class="logo">
-      <img src="/nock-logo-concept-4.png" alt="nock">
-    </a>
-  </header>
-
-  <main>
-    <div class="hero">
-      <p class="hero-eyebrow">노션 연동 기록 앱 시리즈</p>
-      <h1>앱에서 기록하고,<br><span class="highlight">노션에 쌓아가세요.</span></h1>
-      <p class="hero-desc">노션 템플릿과 연동되는 기록 앱 시리즈.<br>기록이 쌓일수록 내가 선명해져요.</p>
-    </div>
-
-    <div class="section-header">
-      <span class="section-label">Apps</span>
-      <span class="section-line"></span>
-    </div>
-
-    <div class="apps-grid">
-      <a class="app-card" href="/todoreport" style="text-decoration:none;color:inherit;">
-        <img class="app-icon" src="/appicon_s.png" alt="투두x리포트 아이콘">
-        <div class="app-info">
-          <p class="app-name">투두x리포트</p>
-          <p class="app-desc">할일과 리포트를 앱에서 쉽게 기록하고 노션에서 관리하세요.</p>
-          <div class="app-tags">
-            <span class="badge badge--ios">iOS</span>
-            <span class="badge badge--subtle">노션연동</span>
-            <span class="badge badge--subtle">위젯</span>
-            <span class="badge badge--subtle">무료</span>
-          </div>
-        </div>
+<header><div class="in"><a href="/"><img src="/home/logo.webp" alt="nock 노크" width="400" height="136"></a><nav><a href="#list">템플릿</a><a href="#how">받는 법</a></nav></div></header>
+<main>
+<div class="in hero">
+  <div><h1>적는 건 한 줄,<br>정리는 노션이</h1><p class="lead">노션 템플릿과 기록 앱을 만드는 노크예요.</p></div>
+  <!-- 지금 미는 상품 한 칸. 다른 상품을 밀 때는 그림, 글, 링크만 바꾸면 됩니다. -->
+  <div class="now"><picture><source media="(max-width:859px)" srcset="/home/calendar-m.webp" width="842" height="810"><img class="cal" src="/home/calendar.webp" alt="돈을 안 쓴 날에 성공 도장이 찍힌 노션 달력" width="1180" height="810"></picture>
+    <div class="t"><small class="l">무료 가계부 Lite</small><h2>무지출 챌린지, 같이 해요</h2><a class="btn" href="/free">무료로 받기</a></div></div>
+</div>
+<section id="list"><div class="in"><h2>템플릿과 앱</h2>
+    <div class="chips" role="group" aria-label="종류 고르기"><button type="button" data-k="all" aria-pressed="true" class=on>전체</button><button type="button" data-k="free" aria-pressed="false">무료</button><button type="button" data-k="money" aria-pressed="false">돈</button><button type="button" data-k="diary" aria-pressed="false">일기·습관</button><button type="button" data-k="study" aria-pressed="false">공부·독서</button><button type="button" data-k="todo" aria-pressed="false">할 일</button></div>
+    <!-- 새 상품은 <a class="it"> 한 묶음을 복사해 그림, 이름, 설명, 가격, 링크를 바꾸면 됩니다.
+         data-k: money 돈, diary 일기·습관, study 공부·독서, todo 할 일, 무료면 free를 함께 적어요. -->
+    <div class="grid">
+      <a class="it" data-k="money" href="https://www.latpeed.com/products/7idIg">
+        <span class="th"><img src="/home/money.webp" alt="" width="840" height="560" loading="lazy"></span>
+        <b>내 돈 한눈에 가계부</b><span class="d">지금 써도 되는 돈을 보여 줘요</span>
+        <span class="pr"><i>25,000원</i></span>
+      </a>
+      <a class="it" data-k="diary" href="https://www.latpeed.com/products/IrsJQ">
+        <span class="th"><img src="/home/diary.webp" alt="" width="840" height="560" loading="lazy"></span>
+        <b>나를 알아가는 사진 일기</b><span class="d">하루 사진 한 장, 한 줄이면 돼요</span>
+        <span class="pr"><i>12,000원</i></span>
+      </a>
+      <a class="it" data-k="study free" href="https://nockmarket.gumroad.com/l/readingtracker">
+        <span class="th"><img src="/home/reading.webp" alt="" width="840" height="560" loading="lazy"></span>
+        <b>올인원 독서 관리</b><span class="d">읽은 날 스탬프, 책마다 메모</span>
+        <span class="pr"><i class="free">무료부터</i><small>Pro $20부터</small></span>
+      </a>
+      <a class="it" data-k="study free" href="https://nockmarket.gumroad.com/l/studyplanner">
+        <span class="th"><img src="/home/study.webp" alt="" width="840" height="560" loading="lazy"></span>
+        <b>순공시간 스터디 플래너</b><span class="d">시간표와 공부한 시간을 한 곳에</span>
+        <span class="pr"><i class="free">무료부터</i><small>Lite $6, Pro $20</small></span>
+      </a>
+      <a class="it" data-k="diary" href="https://nockmarket.gumroad.com/l/myroutinediary">
+        <span class="th"><img src="/home/routine.webp" alt="" width="840" height="560" loading="lazy"></span>
+        <b>마이 루틴 다이어리</b><span class="d">하루 여러 번 하는 습관도 체크</span>
+        <span class="pr"><i>$6부터</i></span>
+      </a>
+      <a class="it" data-k="study free" href="https://nockmarket.gumroad.com/l/wordbasic">
+        <span class="th"><img src="/home/word.webp" alt="" width="840" height="560" loading="lazy"></span>
+        <b>안외우곤 못베겨</b><span class="d">그림으로 떠올리는 단어장</span>
+        <span class="pr"><i class="free">무료</i></span>
+      </a>
+      <a class="it" data-k="todo free" href="https://nockmarket.gumroad.com/l/gtdbasic">
+        <span class="th"><img src="/home/gtd.webp" alt="" width="840" height="560" loading="lazy"></span>
+        <b>할 일 관리 GTD</b><span class="d">머릿속 할 일을 꺼내 정리해요</span>
+        <span class="pr"><i class="free">무료</i></span>
+      </a>
+      <a class="it" data-k="money free" href="/free">
+        <span class="th"><img src="/home/calendar-card.webp" alt="" width="840" height="560" loading="lazy"></span>
+        <b>가계부 Lite</b><span class="d">무지출 도장과 한 줄 기록</span>
+        <span class="pr"><i class="free">무료</i></span>
+      </a>
+      <a class="it" data-k="todo free" href="/todoreport">
+        <span class="th ap"><img src="/home/app.webp" alt="" width="400" height="400" loading="lazy"></span>
+        <b>투두x리포트</b><span class="d">할 일과 하루 리포트를 노션에 쌓아요</span>
+        <span class="pr"><i class="free">기본 무료</i><small>아이폰 앱</small></span>
       </a>
     </div>
-  </main>
-
-  <footer>
-    <div class="footer-biz">
-      <p><strong>노크</strong> &nbsp;|&nbsp; <strong>이메일</strong> <a href="mailto:nockcreator@gmail.com">nockcreator@gmail.com</a></p>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 nock.kr</p>
-      <nav class="footer-links">
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
-      </nav>
-    </div>
-  </footer>
-
+</div></section>
+<section id="how"><div class="in"><h2>받는 법</h2><div class="howg"><ol class="st"><li><i>1</i><span>상품을 눌러 판매 페이지로 가요</span></li><li><i>2</i><span>결제하거나 0원으로 받으면 노션 링크가 가요</span></li><li><i>3</i><span>복제를 눌러 내 노션에 담아요</span></li></ol><div class="q"><div><strong>달러 상품도 원화로 살 수 있나요?</strong><p>독서 관리, 스터디 플래너, 루틴 다이어리는 돼요. 상품 페이지의 원화 결제 버튼을 눌러요.</p></div><div><strong>무료 상품은 정말 0원인가요?</strong><p>네. 검로드에서 0원 상품을 고르거나 가격 칸에 0을 넣으면 돼요.</p></div><div><strong>환불되나요?</strong><p>상품마다 달라요. 상품 페이지의 안내를 먼저 봐 주세요.</p></div></div></div></div></section>
+</main>
+<footer><div class="in"><div><a href="https://www.instagram.com/nock_notion/">인스타그램</a><a href="https://nockmarket.gumroad.com">English</a><a href="mailto:nockcreator@gmail.com">이메일 문의</a></div><div><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a></div><p>노크 · nockcreator@gmail.com<br>© 2026 nock.kr</p></div></footer>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chips button')),cards=[].slice.call(document.querySelectorAll('.it')),grid=document.querySelector('.grid');
+  function show(k){
+    var seen=[];
+    cards.forEach(function(c){var on=k==='all'||c.dataset.k.split(' ').indexOf(k)>-1;c.hidden=!on;c.classList.remove('last');if(on)seen.push(c)});
+    if(seen.length)seen[seen.length-1].classList.add('last');
+    grid.classList.toggle('odd',seen.length%2===1);
+    chips.forEach(function(b){var on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  }
+  chips.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.k)})});
+  show('all');
+})();
+</script>
 </body>
 </html>
