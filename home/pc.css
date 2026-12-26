@@ -2,7 +2,6 @@
 @media(min-width:860px){
 /* 내용이 차지하는 너비: 양쪽 여백 40씩을 빼면 920 */
 .in{max-width:1000px}.hero{gap:48px}.pt{gap:44px}.howg,.two{gap:48px}
-.by{padding:0 18px}.bt{column-gap:16px}
 /* 좁아진 칸에서 그림이 잘리지 않게 */
 .fe .sh.fit .fc{flex:0 1 auto!important}.fe .sh.fit .fc img{height:auto;max-height:262px;width:auto;max-width:100%}
 }
@@ -12,7 +11,7 @@ body{font-size:17px}header .in{height:66px}header img{width:90px}nav{font-size:1
 h1{font-size:54px}h2{font-size:36px}.lead{font-size:19px}section{padding-top:68px}.hero{padding-top:48px}
 .now small.l{font-size:15px}.now h2{font-size:26px}.btn{font-size:17px;min-height:50px}
 .chips button{font-size:18px;min-height:50px}.it b{font-size:20px;margin-top:14px}.d{font-size:16px}.pr i{font-size:19px}.pr small{font-size:15px}
-.by,.mo{font-size:16px;min-height:46px}.gl b{font-size:22px}.gl a{grid-template-columns:200px 1fr}
+.gl b{font-size:22px}.gl a{grid-template-columns:200px 1fr}
 #how{margin-top:72px;padding:58px 0 64px}.st li,.q strong{font-size:18px}.st li,.q div{padding:17px 0}
 .back{padding:20px 0 14px;font-size:16px}.pt h1{font-size:40px}.pt .lead{font-size:18px;margin-top:12px}.won{font-size:28px;margin-top:18px}.pt .btn{margin-top:16px}.note{font-size:15px}.lite{font-size:16px;padding:12px 16px}
 .tabs{margin-top:40px}.tabs a{font-size:17px;padding:16px 0 13px}.pcbuy .btn{min-height:40px;font-size:15px}
