@@ -1,4 +1,4 @@
-<!DOCTYPE html><meta charset=UTF-8><meta name=robots content=noindex><style>body{margin:0;background:#D9D9D5}#w{display:flex;flex-wrap:wrap;gap:30px;padding:30px;width:1700px}.p{width:390px;height:900px;overflow:hidden;background:#fff;position:relative}iframe{border:0;width:390px;height:6000px;position:absolute;left:0}vercel-live-feedback{display:none!important}</style><div id=w></div><pre id=o></pre><script>
-var N=+new URLSearchParams(location.search).get('n')||0,o='';
-for(let i=0;i<4;i++){let d=document.createElement('div');d.className='p';d.innerHTML='<iframe src="/guide/notion-budget" style="top:'+(-(i+N)*900)+'px"></iframe>';w.append(d)}
-setInterval(()=>{document.querySelectorAll('iframe').forEach(f=>{let D=f.contentDocument;if(!D||!D.body)return;D.querySelectorAll('vercel-live-feedback').forEach(e=>e.remove());});let D=document.querySelector('iframe').contentDocument;o.textContent='h '+D.body.scrollHeight},400)</script>
+<!DOCTYPE html><meta charset=UTF-8><meta name=robots content=noindex><style>body{margin:0;overflow:hidden}#w{display:flex}.p{width:780px;height:990px;overflow:hidden;position:relative}iframe{border:0;width:390px;height:5000px;position:absolute;left:0;transform:scale(2);transform-origin:0 0}</style><div id=w aria-hidden=true></div><script>
+var N=+new URLSearchParams(location.search).get('n')||0;
+for(let i=0;i<2;i++){let d=document.createElement('div');d.className='p';d.innerHTML='<iframe scrolling=no src="/guide/notion-budget" style="top:'+(-(i+N*2)*990)+'px"></iframe>';w.append(d)}
+setInterval(()=>document.querySelectorAll('iframe').forEach(f=>{let D=f.contentDocument;D&&D.querySelectorAll('vercel-live-feedback').forEach(e=>e.remove())}),200)</script>
