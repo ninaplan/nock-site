@@ -41,6 +41,16 @@ section{padding-top:80px}.chips{gap:0 32px;margin:20px 0 32px}.chips button{font
 header img{height:auto}.now .cal{display:block;width:100%;height:auto}.th{border:0}
 .it[hidden]{display:none!important}.it:hover b,nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.btn:hover{background:#3a3a3a}
 :focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:4px}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.go{display:flex;flex-direction:column;flex:1}.it:hover b{text-decoration:none}.go:hover b{text-decoration:underline;text-underline-offset:4px}
+.bt{margin-top:12px}.by,.mo{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+.by{min-height:46px;border-radius:8px;border:1.5px solid var(--ink)}.by:hover{background:var(--ink);color:#fff}
+.mo{min-height:46px;color:var(--sub);font-weight:600}.mo span{border-bottom:1px solid #A8A8A3;padding-bottom:1px}.mo:hover{color:var(--ink)}
+@media(max-width:859px){.odd .it.last{display:block}.odd .it.last .go{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:14px}}
+.bt{display:grid}.no{min-height:46px}
+@media(max-width:859px){.odd .it.last .bt{grid-template-columns:1fr 1fr;column-gap:14px}.odd .it.last .mo{order:0}}
+@media(min-width:860px){.bt{grid-template-columns:auto auto 1fr;column-gap:22px;margin-top:18px}.by{padding:0 24px;font-size:18px;min-height:52px}.mo{font-size:18px;min-height:52px}.no{display:none}}
+@media(min-width:860px) and (max-width:1079px){.bt{column-gap:14px}.by{padding:0 14px;font-size:16px}.mo{font-size:16px}}
+.gs{margin-top:6px}.gl{margin-top:18px;border-top:1px solid #DEDEDA}.gl a{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #DEDEDA}.gt img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}.gl b{font-size:18px;line-height:1.35;font-weight:700;letter-spacing:-.03em;display:block}.gl .d{display:block}.gl a:hover b{text-decoration:underline;text-underline-offset:4px}@media(min-width:860px){.gl{margin-top:26px}.gl a{grid-template-columns:240px 1fr;gap:32px;padding:24px 0}.gl b{font-size:25px}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -55,56 +65,88 @@ header img{height:auto}.now .cal{display:block;width:100%;height:auto}.th{border
 </div>
 <section id="list"><div class="in"><h2>템플릿과 앱</h2>
     <div class="chips" role="group" aria-label="종류 고르기"><button type="button" data-k="all" aria-pressed="true" class=on>전체</button><button type="button" data-k="free" aria-pressed="false">무료</button><button type="button" data-k="money" aria-pressed="false">돈</button><button type="button" data-k="diary" aria-pressed="false">일기·습관</button><button type="button" data-k="study" aria-pressed="false">공부·독서</button><button type="button" data-k="todo" aria-pressed="false">할 일</button></div>
-    <!-- 새 상품은 <a class="it"> 한 묶음을 복사해 그림, 이름, 설명, 가격, 링크를 바꾸면 됩니다.
+    <!-- 새 상품은 <div class="it"> 한 묶음을 복사해 그림, 이름, 설명, 가격, 링크 3개(상세, 구매, 자세히 보기)를 바꾸면 됩니다.
          data-k: money 돈, diary 일기·습관, study 공부·독서, todo 할 일, 무료면 free를 함께 적어요. -->
     <div class="grid">
-      <a class="it" data-k="money" href="/budget">
-        <span class="th"><img src="/home/money.webp" alt="" width="1260" height="840" loading="lazy"></span>
-        <b>내 돈 한눈에 가계부</b><span class="d">지금 써도 되는 돈을 보여 줘요</span>
-        <span class="pr"><i>25,000원</i></span>
-      </a>
-      <a class="it" data-k="diary" href="/diary">
-        <span class="th"><img src="/home/diary.webp" alt="" width="1260" height="840" loading="lazy"></span>
-        <b>나를 알아가는 사진 일기</b><span class="d">하루 사진 한 장, 한 줄이면 돼요</span>
-        <span class="pr"><i>12,000원</i></span>
-      </a>
-      <a class="it" data-k="study free" href="/reading">
-        <span class="th"><img src="/home/reading.webp" alt="" width="1260" height="840" loading="lazy"></span>
-        <b>올인원 독서 관리</b><span class="d">읽은 날 스탬프, 책마다 메모</span>
-        <span class="pr"><i class="free">무료부터</i><small>Pro $20부터</small></span>
-      </a>
-      <a class="it" data-k="study free" href="/study">
-        <span class="th"><img src="/home/study.webp" alt="" width="1260" height="840" loading="lazy"></span>
-        <b>순공시간 스터디 플래너</b><span class="d">시간표와 공부한 시간을 한 곳에</span>
-        <span class="pr"><i class="free">무료부터</i><small>Lite $6, Pro $20</small></span>
-      </a>
-      <a class="it" data-k="diary" href="/routine">
-        <span class="th"><img src="/home/routine.webp" alt="" width="1260" height="840" loading="lazy"></span>
-        <b>마이 루틴 다이어리</b><span class="d">하루 여러 번 하는 습관도 체크</span>
-        <span class="pr"><i>$6부터</i></span>
-      </a>
-      <a class="it" data-k="study free" href="/word">
-        <span class="th"><img src="/home/word.webp" alt="" width="1260" height="840" loading="lazy"></span>
-        <b>안외우곤 못베겨</b><span class="d">그림으로 떠올리는 단어장</span>
-        <span class="pr"><i class="free">무료</i></span>
-      </a>
-      <a class="it" data-k="todo free" href="/gtd">
-        <span class="th"><img src="/home/gtd.webp" alt="" width="1260" height="840" loading="lazy"></span>
-        <b>할 일 관리 GTD</b><span class="d">머릿속 할 일을 꺼내 정리해요</span>
-        <span class="pr"><i class="free">무료</i></span>
-      </a>
-      <a class="it" data-k="money free" href="/free">
-        <span class="th"><img src="/home/lite.webp" alt="" width="1260" height="840" loading="lazy"></span>
-        <b>가계부 Lite</b><span class="d">무지출 도장과 한 줄 기록</span>
-        <span class="pr"><i class="free">무료</i></span>
-      </a>
-      <a class="it" data-k="todo free" href="/todoreport">
-        <span class="th"><img src="/home/app.webp" alt="" width="1260" height="840" loading="lazy"></span>
-        <b>투두x리포트</b><span class="d">할 일과 하루 리포트를 노션에 쌓아요</span>
-        <span class="pr"><i class="free">기본 무료</i><small>아이폰 앱</small></span>
-      </a>
+      <div class="it" data-k="money">
+        <a class="go" href="/budget">
+          <span class="th"><img src="/home/money.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>내 돈 한눈에 가계부</b><span class="d">지금 써도 되는 돈을 보여 줘요</span>
+          <span class="pr"><i>25,000원</i></span>
+        </a>
+        <div class="bt"><a class="by" href="https://www.latpeed.com/products/7idIg" aria-label="내 돈 한눈에 가계부 구매하기">구매하기</a><a class="mo" href="/budget" aria-label="내 돈 한눈에 가계부 자세히 보기"><span>자세히 보기</span></a></div>
+      </div>
+      <div class="it" data-k="diary">
+        <a class="go" href="/diary">
+          <span class="th"><img src="/home/diary.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>나를 알아가는 사진 일기</b><span class="d">하루 사진 한 장, 한 줄이면 돼요</span>
+          <span class="pr"><i>12,000원</i></span>
+        </a>
+        <div class="bt"><a class="by" href="https://www.latpeed.com/products/IrsJQ" aria-label="나를 알아가는 사진 일기 구매하기">구매하기</a><a class="mo" href="/diary" aria-label="나를 알아가는 사진 일기 자세히 보기"><span>자세히 보기</span></a></div>
+      </div>
+      <div class="it" data-k="study free">
+        <a class="go" href="/reading">
+          <span class="th"><img src="/home/reading.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>올인원 독서 관리</b><span class="d">읽은 날 스탬프, 책마다 메모</span>
+          <span class="pr"><i class="free">무료부터</i><small>Pro $20부터</small></span>
+        </a>
+        <div class="bt"><a class="by" href="https://nockmarket.gumroad.com/l/readingtracker" aria-label="올인원 독서 관리 버전 고르기">버전 고르기</a><a class="mo" href="/reading" aria-label="올인원 독서 관리 자세히 보기"><span>자세히 보기</span></a></div>
+      </div>
+      <div class="it" data-k="study free">
+        <a class="go" href="/study">
+          <span class="th"><img src="/home/study.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>순공시간 스터디 플래너</b><span class="d">시간표와 공부한 시간을 한 곳에</span>
+          <span class="pr"><i class="free">무료부터</i><small>Lite $6, Pro $20</small></span>
+        </a>
+        <div class="bt"><a class="by" href="https://nockmarket.gumroad.com/l/studyplanner" aria-label="순공시간 스터디 플래너 버전 고르기">버전 고르기</a><a class="mo" href="/study" aria-label="순공시간 스터디 플래너 자세히 보기"><span>자세히 보기</span></a></div>
+      </div>
+      <div class="it" data-k="diary">
+        <a class="go" href="/routine">
+          <span class="th"><img src="/home/routine.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>마이 루틴 다이어리</b><span class="d">하루 여러 번 하는 습관도 체크</span>
+          <span class="pr"><i>$6부터</i></span>
+        </a>
+        <div class="bt"><a class="by" href="https://nockmarket.gumroad.com/l/myroutinediary" aria-label="마이 루틴 다이어리 구매하기">구매하기</a><a class="mo" href="/routine" aria-label="마이 루틴 다이어리 자세히 보기"><span>자세히 보기</span></a></div>
+      </div>
+      <div class="it" data-k="study free">
+        <a class="go" href="/word">
+          <span class="th"><img src="/home/word.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>안외우곤 못베겨</b><span class="d">그림으로 떠올리는 단어장</span>
+          <span class="pr"><i class="free">무료</i></span>
+        </a>
+        <div class="bt"><a class="by" href="https://nockmarket.gumroad.com/l/wordbasic" aria-label="안외우곤 못베겨 무료로 받기">무료로 받기</a><a class="mo" href="/word" aria-label="안외우곤 못베겨 자세히 보기"><span>자세히 보기</span></a></div>
+      </div>
+      <div class="it" data-k="todo free">
+        <a class="go" href="/gtd">
+          <span class="th"><img src="/home/gtd.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>할 일 관리 GTD</b><span class="d">머릿속 할 일을 꺼내 정리해요</span>
+          <span class="pr"><i class="free">무료</i></span>
+        </a>
+        <div class="bt"><a class="by" href="https://nockmarket.gumroad.com/l/gtdbasic" aria-label="할 일 관리 GTD 무료로 받기">무료로 받기</a><a class="mo" href="/gtd" aria-label="할 일 관리 GTD 자세히 보기"><span>자세히 보기</span></a></div>
+      </div>
+      <div class="it" data-k="money free">
+        <a class="go" href="/free">
+          <span class="th"><img src="/home/lite.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>가계부 Lite</b><span class="d">무지출 도장과 한 줄 기록</span>
+          <span class="pr"><i class="free">무료</i></span>
+        </a>
+        <div class="bt"><a class="by" href="/free" aria-label="가계부 Lite 무료로 받기">무료로 받기</a><i class="no"></i></div>
+      </div>
+      <div class="it" data-k="todo free">
+        <a class="go" href="/todoreport">
+          <span class="th"><img src="/home/app.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>투두x리포트</b><span class="d">할 일과 하루 리포트를 노션에 쌓아요</span>
+          <span class="pr"><i class="free">기본 무료</i><small>아이폰 앱</small></span>
+        </a>
+        <div class="bt"><a class="by" href="https://apps.apple.com/kr/app/id6777382968" aria-label="투두x리포트 앱스토어에서 받기">앱스토어에서 받기</a><a class="mo" href="/todoreport" aria-label="투두x리포트 자세히 보기"><span>자세히 보기</span></a></div>
+      </div>
     </div>
 </div></section>
+<section id="guide"><div class="in"><h2>노션 사용법</h2><p class="gs">템플릿 없이도 따라 할 수 있어요</p>
+<div class="gl">
+  <!-- 새 사용법 글은 <a> 한 묶음을 복사해 맨 위에 넣고 주소, 그림, 제목, 설명을 바꾸면 됩니다. -->
+  <a href="/guide/notion-budget"><span class="gt"><img src="/home/guide/notion-budget-th.jpg" alt="" width="498" height="379" loading="lazy"></span><span><b>노션 가계부 만들기, 표 2개면 돼요</b><span class="d">통장 잔액에서 나갈 돈을 먼저 빼서, 지금 쓸 수 있는 돈을 구해요</span></span></a>
+</div></div></section>
 <section id="how"><div class="in"><h2>받는 법</h2><div class="howg"><ol class="st"><li><i>1</i><span>마음에 드는 상품을 눌러요</span></li><li><i>2</i><span>결제하거나 0원으로 받으면 노션 링크가 가요</span></li><li><i>3</i><span>복제를 눌러 내 노션에 담아요</span></li></ol><div class="q"><div><strong>달러 상품도 원화로 살 수 있나요?</strong><p>독서 관리, 스터디 플래너, 루틴 다이어리는 돼요. 검로드 상품 페이지의 원화 결제 버튼을 눌러요.</p></div><div><strong>무료 상품은 정말 0원인가요?</strong><p>네. 검로드에서 0원 상품을 고르거나 가격 칸에 0을 넣으면 돼요.</p></div><div><strong>환불되나요?</strong><p>상품마다 달라요. 상품 페이지의 안내를 먼저 봐 주세요.</p></div></div></div></div></section>
 </main>
 <footer><div class="in"><div><a href="https://www.instagram.com/nock_notion/">인스타그램</a><a href="https://nockmarket.gumroad.com">English</a><a href="mailto:nockcreator@gmail.com">이메일 문의</a></div><div><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a></div><p>노크 · nockcreator@gmail.com<br>© 2026 nock.kr</p></div></footer>
