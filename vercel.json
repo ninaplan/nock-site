@@ -4,6 +4,11 @@
       "source": "/feedback",
       "destination": "https://paperlog.notion.site/1aea0117a683440ea5f1432e4842a9ba",
       "permanent": false
+    },
+    {
+      "source": "/free",
+      "destination": "https://paperlog.notion.site/2027-Lite-43985b47c4d581a0a06ae60512a39ee0",
+      "permanent": false
     }
   ]
 }
