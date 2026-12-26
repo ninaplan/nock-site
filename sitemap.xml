@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://www.nock.kr/</loc></url>
 <url><loc>https://www.nock.kr/budget</loc></url>
+<url><loc>https://www.nock.kr/diary</loc></url>
+<url><loc>https://www.nock.kr/reading</loc></url>
+<url><loc>https://www.nock.kr/study</loc></url>
+<url><loc>https://www.nock.kr/routine</loc></url>
+<url><loc>https://www.nock.kr/word</loc></url>
+<url><loc>https://www.nock.kr/gtd</loc></url>
 <url><loc>https://www.nock.kr/guide/notion-budget</loc></url>
 <url><loc>https://www.nock.kr/todoreport</loc></url>
 </urlset>
