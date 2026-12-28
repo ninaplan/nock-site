@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nock | Notion templates</title>
+<meta name="description" content="Notion templates for budgeting, journaling and habits.">
+<link rel="canonical" href="https://www.nock.kr/en">
+<link rel="alternate" hreflang="en" href="https://www.nock.kr/en">
+<link rel="alternate" hreflang="ko" href="https://www.nock.kr/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nock.kr/en">
+<meta property="og:title" content="Nock | Notion templates">
+<meta property="og:description" content="Notion templates for budgeting, journaling and habits.">
+<meta property="og:image" content="https://www.nock.kr/home/en/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/appicon_s.png">
+<link rel="stylesheet" href="/fonts/pretendard/pretendard.css">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+body{font:400 16px/1.55 'Pretendard Variable',Pretendard,-apple-system,sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-x:hidden}p{color:var(--sub)}em,i,u{font-style:normal;text-decoration:none}ol{list-style:none;padding:0}
+.in{max-width:1160px;margin:auto;padding:0 20px}header .in{display:flex;justify-content:space-between;align-items:center;height:62px}header img{width:84px}nav{display:flex;gap:20px;font-weight:600;font-size:16px}nav a{padding:10px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font-weight:700;font-size:17px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr}.it{display:flex;flex-direction:column}.it b,.d,.st span,.q p,h1,h2{text-wrap:balance}
+footer .in{padding-top:26px;padding-bottom:34px}footer a{display:inline-block;padding:8px 0;margin-right:20px}footer p{font-size:15px;margin-top:8px}
+:root{--ink:#1A1A1A;--sub:#5C5C58;--or:#E8613A;--ord:#C2451F}
+header{border-bottom:1px solid var(--ink)}
+h1{font-size:clamp(36px,9.8vw,64px);line-height:1.2;font-weight:800;letter-spacing:-.045em;padding-top:34px}.lead{font-size:17px;margin-top:10px}
+.now{border:1px solid var(--ink);border-radius:12px;margin-top:26px;overflow:hidden}.now .t{padding:20px 20px 22px}.now small.l{font-weight:700;color:var(--ord);font-size:15px}.now h2{margin:2px 0 14px;font-size:26px}
+.btn{background:var(--ink);color:#fff;border-radius:8px;width:100%}
+
+h2{font-size:clamp(28px,7.4vw,42px);line-height:1.25;font-weight:800;letter-spacing:-.04em}
+section{padding-top:48px}.chips{display:flex;flex-wrap:wrap;gap:0 18px;margin:12px 0 20px;border-bottom:1px solid #DEDEDA}.chips button{min-height:46px;padding:0;font-weight:600;font-size:17px;color:var(--sub);border-bottom:3px solid transparent;margin-bottom:-1px}.chips .on{color:var(--ink);border-color:var(--or)}
+.grid{gap:30px 14px}.th{aspect-ratio:3/2;border:1px solid #DEDEDA;border-radius:10px;overflow:hidden;display:block;background:#fff}.th img{width:100%;height:100%;object-fit:cover}.th.ap{position:relative;background:#F6F6F3}.th.ap img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:66%}
+.it b{font-size:18px;line-height:1.35;font-weight:700;letter-spacing:-.03em;margin-top:12px}.d{font-size:15px;line-height:1.45;color:var(--sub);margin-top:4px}.pr{margin-top:8px;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.pr i{font-weight:700;font-size:17px}.free{color:var(--ord)}.pr small{font-size:14px;color:var(--sub)}
+#how{margin-top:56px;padding:44px 0 50px;background:#F6F6F3}.st{margin-top:16px}.st li{display:flex;gap:16px;padding:14px 0;border-top:1px solid #D5D5D1;font-weight:600;font-size:17px}.st i{color:var(--ord);font-weight:800;width:14px}.q{margin-top:30px}.q div{padding:16px 0;border-top:1px solid #D5D5D1}.q strong{font-size:17px}.q p{margin-top:3px}
+@media(max-width:859px){.odd .it.last{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:14px}.odd .it.last .th{grid-row:span 3}.odd .it.last b{margin-top:4px}}
+@media(min-width:860px){body{font-size:18px}header .in{height:76px}header img{width:100px}nav{font-size:18px;gap:34px}.in{padding:0 40px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:64px;padding-bottom:20px}.hero h1{padding:0}.lead{font-size:21px;margin-top:18px}.now{margin:0}.now .t{padding:26px 32px 30px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 20px}.now small.l{grid-column:span 2;font-size:17px}.now h2{margin:0;font-size:30px}.btn{width:auto;font-size:18px;min-height:54px}
+section{padding-top:80px}.chips{gap:0 32px;margin:20px 0 32px}.chips button{font-size:20px;min-height:56px}.grid{grid-template-columns:repeat(3,1fr);gap:48px 28px}.it b{font-size:23px;margin-top:18px}.d{font-size:18px}.pr i{font-size:21px}.pr small{font-size:17px}
+#how{margin-top:90px;padding:70px 0 80px}.howg{display:grid;grid-template-columns:1fr 1fr;gap:64px}.q{margin-top:16px}.st li,.q strong{font-size:20px}.st li,.q div{padding:20px 0}footer .in{display:grid;grid-template-columns:auto auto 1fr;gap:0 40px;align-items:start}footer p{text-align:right;font-size:16px}}
+header img{height:auto}.now .cal{display:block;width:100%;height:auto}.th{border:0}
+.it[hidden]{display:none!important}.it:hover b,nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.btn:hover{background:#3a3a3a}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:4px}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.go{display:flex;flex-direction:column;flex:1}.it:hover b{text-decoration:none}.go:hover b{text-decoration:underline;text-underline-offset:4px}
+.pw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;min-height:36px}.pw .pr{margin:0;display:block;line-height:1.3}.pw .pr i,.pw .pr small{display:block;white-space:nowrap}
+.sb{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border:1px solid var(--ink);border-radius:8px;font-weight:700;font-size:14px;letter-spacing:-.02em;white-space:nowrap}.sb:hover{background:var(--ink);color:#fff}.sb:after{content:"";position:absolute;inset:-6px}
+@media(max-width:859px){.it{position:relative}.odd .it.last{display:block}.odd .it.last .go{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:14px}.odd .it.last .th{grid-row:span 2}.odd .it.last .d{padding-bottom:52px}.odd .it.last .pw{position:absolute;left:calc(50% + 7px);right:0;bottom:0;margin:0}}
+@media(max-width:859px){.pw .pr small{font-size:13px}}
+@media(max-width:374px){.sb{padding:0 8px;font-size:13px}.pw .pr i{font-size:15px}.pw{gap:4px}}
+@media(min-width:860px){.pw{margin-top:12px;min-height:40px}.sb{min-height:38px;font-size:15px;padding:0 16px}}
+.gs{margin-top:6px}.gl{margin-top:18px;border-top:1px solid #DEDEDA}.gl a{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #DEDEDA}.gt img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}.gl b{font-size:18px;line-height:1.35;font-weight:700;letter-spacing:-.03em;display:block}.gl .d{display:block}.gl a:hover b{text-decoration:underline;text-underline-offset:4px}@media(min-width:860px){.gl{margin-top:26px}.gl a{grid-template-columns:240px 1fr;gap:32px;padding:24px 0}.gl b{font-size:25px}}
+nav a{white-space:nowrap}.sb.off{border-color:#D5D5D1;color:#5C5C58}.sb.off:hover{background:none;color:#5C5C58}</style>
+<link rel="stylesheet" href="/home/pc.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header><div class="in"><a href="/en"><img src="/home/logo.webp" alt="Nock" width="400" height="136"></a><nav><a href="/en#list">Templates</a><a href="/en#how">How it works</a></nav></div></header>
+<main>
+<div class="in hero">
+  <div><h1>Write one line.<br>Notion does the rest.</h1><p class="lead">I’m Nock. I make Notion templates for your money, your days and your habits.</p></div>
+  <div class="now"><img class="cal" src="/home/en/hero.webp" alt="Safe to spend card showing $369 for today, next to a groceries budget with $309 left" width="1680" height="800">
+    <div class="t"><small class="l">2027 budget template</small><h2>Know what’s safe to spend</h2><a class="btn" href="/en/budget">Take a look</a></div></div>
+</div>
+<section id="list"><div class="in"><h2>Templates</h2>
+    <div class="grid" style="margin-top:20px">
+      <div class="it">
+        <a class="go" href="/en/budget">
+          <span class="th"><img src="/home/en/budget.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>Money at a Glance Budget</b><span class="d">See what’s safe to spend after cards and bills</span>
+        </a>
+        <div class="pw"><span class="pr"><i>$19</i></span><a class="sb" href="https://nockmarket.gumroad.com/l/money-at-a-glance" aria-label="Buy Money at a Glance Budget">Buy</a></div>
+      </div>
+      <div class="it">
+        <a class="go" href="/en/diary">
+          <span class="th"><img src="/home/en/diary.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>One Line a Day Photo Diary</b><span class="d">One photo and one line, plus mood and sleep</span>
+        </a>
+        <div class="pw"><span class="pr"><i>$9</i></span><a class="sb" href="https://nockmarket.gumroad.com/l/one-line-photo-diary" aria-label="Buy One Line a Day Photo Diary">Buy</a></div>
+      </div>
+      <div class="it">
+        <a class="go" href="/en/routine">
+          <span class="th"><img src="/home/en/routine.webp" alt="" width="1260" height="840" loading="lazy"></span>
+          <b>My Routine Diary</b><span class="d">Check off habits you repeat through the day</span>
+        </a>
+        <div class="pw"><span class="pr"><i>$10</i></span><a class="sb" href="https://nockmarket.gumroad.com/l/myroutinediary_eng" aria-label="Buy My Routine Diary">Buy</a></div>
+      </div>
+    </div>
+</div></section>
+<section id="how"><div class="in"><h2>How it works</h2><div class="howg"><ol class="st"><li><i>1</i><span>Pick a template and check out on Gumroad</span></li><li><i>2</i><span>Open the Notion link you get after checkout</span></li><li><i>3</i><span>Click Duplicate at the top right to add it to your Notion</span></li></ol><div class="q"><div><strong>Do I need a paid Notion plan?</strong><p>No. The templates work on Notion’s Free plan. If a chart needs a paid plan, there’s a table or list you can use instead.</p></div><div><strong>Are the templates in English?</strong><p>Yes, every template on this page is in English.</p></div><div><strong>Can I use them on my phone?</strong><p>Yes, in the Notion app. The budget and the routine diary come with a page made for phones.</p></div><div><strong>Can I get a refund?</strong><p>It depends on the template, so please check its product page before you buy.</p></div></div></div></div></section>
+</main>
+<footer><div class="in"><div><a href="https://www.instagram.com/nock_notion/">Instagram</a><a href="/" lang="ko" hreflang="ko">한국어</a><a href="mailto:nockcreator@gmail.com">Email me</a></div><div><a href="/privacy">Privacy (Korean)</a><a href="/terms">Terms (Korean)</a></div><p>Nock · nockcreator@gmail.com<br>© 2026 nock.kr</p></div></footer>
+</body>
+</html>
