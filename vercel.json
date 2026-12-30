@@ -9,6 +9,11 @@
       "source": "/free",
       "destination": "https://paperlog.notion.site/2027-Lite-43985b47c4d581a0a06ae60512a39ee0",
       "permanent": false
+    },
+    {
+      "source": "/en/routine",
+      "destination": "/en",
+      "permanent": false
     }
   ]
 }
